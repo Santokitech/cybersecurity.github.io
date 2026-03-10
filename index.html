@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Mastery Roadmap 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050d1a;
+    --panel: #0a1628;
+    --panel2: #0d1f38;
+    --accent: #00f5c4;
+    --accent2: #0099ff;
+    --accent3: #ff4d6d;
+    --accent4: #ffd700;
+    --text: #c8d8e8;
+    --text2: #7a9bb5;
+    --border: rgba(0,245,196,0.15);
+    --glow: 0 0 20px rgba(0,245,196,0.3);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    overflow-x: hidden;
+  }
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,196,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,196,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .container { position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:20px; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 50px 20px 30px;
+    position: relative;
+  }
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(0,245,196,0.1), rgba(0,153,255,0.1));
+    border: 1px solid var(--accent);
+    border-radius: 30px;
+    padding: 6px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+  }
+  header p {
+    color: var(--text2);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 5px 0 15px;
+    margin-bottom: 30px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display:none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(0,245,196,0.15), rgba(0,153,255,0.1));
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: var(--glow);
+  }
+
+  /* TAB SECTIONS */
+  .tab-section { display:none; }
+  .tab-section.active { display:block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  /* PHASE CARDS */
+  .phases-grid { display:grid; gap:20px; }
+  .phase-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .phase-card:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 25px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .phase-num {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .phase-meta { flex: 1; }
+  .phase-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+  .phase-duration {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text2);
+  }
+  .phase-toggle {
+    color: var(--text2);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+  }
+  .phase-card.expanded .phase-toggle { transform: rotate(180deg); }
+  .phase-body {
+    display: none;
+    padding: 0 25px 25px;
+    border-top: 1px solid var(--border);
+    margin-top: 5px;
+    padding-top: 20px;
+  }
+  .phase-card.expanded .phase-body { display: block; }
+
+  /* Topics grid */
+  .topics-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-bottom:20px; }
+  .topic-item {
+    background: var(--panel2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+  .topic-icon { font-size: 1.1rem; flex-shrink:0; margin-top:1px; }
+  .topic-text { line-height: 1.4; }
+
+  /* Resources */
+  .resources-section { margin-top: 15px; }
+  .resources-title {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 12px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .resources-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:10px; }
+  .resource-card {
+    background: rgba(0,245,196,0.04);
+    border: 1px solid rgba(0,245,196,0.12);
+    border-radius: 10px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+    font-size: 0.85rem;
+  }
+  .resource-card:hover { background: rgba(0,245,196,0.1); border-color: var(--accent); color: var(--accent); }
+  .resource-type {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .type-free { background: rgba(0,245,196,0.15); color: var(--accent); }
+  .type-cert { background: rgba(255,215,0,0.15); color: var(--accent4); }
+  .type-lab  { background: rgba(0,153,255,0.15); color: var(--accent2); }
+  .type-tool { background: rgba(255,77,109,0.15); color: var(--accent3); }
+
+  /* Phase colors */
+  .p1 .phase-num { background: rgba(0,245,196,0.15); color: var(--accent); border: 1px solid rgba(0,245,196,0.3); }
+  .p1 .phase-title { color: var(--accent); }
+  .p2 .phase-num { background: rgba(0,153,255,0.15); color: var(--accent2); border: 1px solid rgba(0,153,255,0.3); }
+  .p2 .phase-title { color: var(--accent2); }
+  .p3 .phase-num { background: rgba(255,215,0,0.15); color: var(--accent4); border: 1px solid rgba(255,215,0,0.3); }
+  .p3 .phase-title { color: var(--accent4); }
+  .p4 .phase-num { background: rgba(255,77,109,0.15); color: var(--accent3); border: 1px solid rgba(255,77,109,0.3); }
+  .p4 .phase-title { color: var(--accent3); }
+  .p5 .phase-num { background: rgba(180,100,255,0.15); color: #b464ff; border: 1px solid rgba(180,100,255,0.3); }
+  .p5 .phase-title { color: #b464ff; }
+
+  /* TIMELINE */
+  .timeline { position:relative; padding-left: 40px; }
+  .timeline::before {
+    content:'';
+    position:absolute;
+    left:12px; top:0; bottom:0;
+    width:2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), #b464ff);
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -33px;
+    top: 12px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+  }
+  .timeline-item:nth-child(2) .timeline-dot { border-color: var(--accent2); }
+  .timeline-item:nth-child(3) .timeline-dot { border-color: var(--accent4); }
+  .timeline-item:nth-child(4) .timeline-dot { border-color: var(--accent3); }
+  .timeline-item:nth-child(5) .timeline-dot { border-color: #b464ff; }
+  .timeline-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .timeline-month {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+  .timeline-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+  .timeline-tasks { list-style:none; }
+  .timeline-tasks li {
+    font-size: 0.85rem;
+    color: var(--text2);
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .timeline-tasks li::before {
+    content:'▸';
+    position:absolute;
+    left:0;
+    color: var(--accent);
+  }
+
+  /* CERTIFICATIONS */
+  .certs-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+  .cert-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .cert-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+  .cert-level {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .lvl-entry { background: rgba(0,245,196,0.1); color: var(--accent); }
+  .lvl-mid   { background: rgba(0,153,255,0.1); color: var(--accent2); }
+  .lvl-adv   { background: rgba(255,77,109,0.1); color: var(--accent3); }
+  .cert-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+  .cert-org  { font-size: 0.82rem; color: var(--text2); margin-bottom: 12px; }
+  .cert-info { display:flex; gap:20px; flex-wrap:wrap; }
+  .cert-detail { font-size:0.8rem; }
+  .cert-detail span { color: var(--text2); display:block; font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; }
+
+  /* PROJECTS */
+  .projects-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap:20px; }
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: all 0.3s;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(0,153,255,0.3); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+  .project-difficulty {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .diff-beginner { background: rgba(0,245,196,0.1); color: var(--accent); }
+  .diff-inter    { background: rgba(255,215,0,0.1); color: var(--accent4); }
+  .diff-advanced { background: rgba(255,77,109,0.1); color: var(--accent3); }
+  .project-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .project-desc  { font-size: 0.84rem; color: var(--text2); line-height: 1.5; margin-bottom: 14px; }
+  .project-tags  { display:flex; flex-wrap:wrap; gap:6px; }
+  .project-tag {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text2);
+  }
+
+  /* STUDY PLAN */
+  .weekly-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap:15px; }
+  .day-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .day-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .day-task { font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+  .day-details { font-size: 0.78rem; color: var(--text2); line-height: 1.5; }
+
+  /* CHECKLIST */
+  .checklist { list-style:none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .checklist li:last-child { border-bottom:none; }
+  .checklist li.checked { opacity: 0.5; }
+  .checklist li.checked .check-box { background: var(--accent); border-color: var(--accent); }
+  .checklist li.checked .check-box::after { content: '✓'; color: var(--bg); font-size: 0.75rem; font-weight: bold; }
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .check-text { flex:1; font-size: 0.88rem; line-height: 1.4; }
+  .check-cat {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    color: var(--text2);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+  }
+
+  /* INFO BOXES */
+  .info-box {
+    background: rgba(0,245,196,0.05);
+    border: 1px solid rgba(0,245,196,0.2);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 25px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .info-icon { font-size: 1.4rem; flex-shrink:0; }
+  .info-content { font-size: 0.88rem; line-height: 1.6; color: var(--text2); }
+  .info-content strong { color: var(--accent); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,245,196,0.3); border-radius: 3px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text2);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @media(max-width:600px){
+    header h1 { font-size: 1.8rem; }
+    .stats-bar { gap: 15px; }
+    .phase-header { padding: 15px 18px; }
+    .phase-body { padding: 0 18px 18px; padding-top:15px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <header>
+    <div class="header-badge">🛡️ CYBERSECURITY LEARNING ROADMAP 2025–2026</div>
+    <h1>Zero to Cyber Expert</h1>
+    <p>Your complete 12-month blueprint to transition from IT Support to a professional cybersecurity role — structured, practical, and job-ready.</p>
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label">Months</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Phases</div></div>
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Free Courses</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Projects</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Certifications</div></div>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('roadmap')">🗺️ Roadmap</button>
+    <button class="tab-btn" onclick="showTab('timeline')">📅 Timeline</button>
+    <button class="tab-btn" onclick="showTab('certs')">🏆 Certifications</button>
+    <button class="tab-btn" onclick="showTab('projects')">⚡ Projects</button>
+    <button class="tab-btn" onclick="showTab('study')">📚 Study Plan</button>
+    <button class="tab-btn" onclick="showTab('checklist')">✅ Tracker</button>
+  </div>
+
+  <!-- =================== ROADMAP TAB =================== -->
+  <div class="tab-section active" id="tab-roadmap">
+    <div class="info-box">
+      <div class="info-icon">💡</div>
+      <div class="info-content">
+        <strong>Your Advantage:</strong> You already work in IT Operations & End User Support. This means you understand networks, hardware, operating systems, and user behaviour — a HUGE head start. You're not starting from zero. You're starting from a foundation. Click each phase to expand it.
+      </div>
+    </div>
+
+    <div class="phases-grid">
+
+      <!-- PHASE 1 -->
+      <div class="phase-card p1" id="phase1">
+        <div class="phase-header" onclick="togglePhase('phase1')">
+          <div class="phase-num">01</div>
+          <div class="phase-meta">
+            <div class="phase-title">🔐 Foundation & Core Concepts</div>
+            <div class="phase-duration">Months 1–2 · Jan–Feb 2026</div>
+          </div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topics-grid">
+            <div class="topic-item"><span class="topic-icon">🌐</span><div class="topic-text">Networking basics: TCP/IP, DNS, HTTP/S, OSI model</div></div>
+            <div class="topic-item"><span class="topic-icon">🖥️</span><div class="topic-text">Linux command line fundamentals</div></div>
+            <div class="topic-item"><span class="topic-icon">🔑</span><div class="topic-text">Cryptography basics: encryption, hashing, PKI</div></div>
+            <div class="topic-item"><span class="topic-icon">🛡️</span><div class="topic-text">CIA Triad, security policies, risk management</div></div>
+            <div class="topic-item"><span class="topic-icon">🔥</span><div class="topic-text">Firewalls, IDS/IPS, VPNs, DMZ concepts</div></div>
+            <div class="topic-item"><span class="topic-icon">🐧</span><div class="topic-text">Linux permissions, users, logs, services</div></div>
+          </div>
+          <div class="resources-section">
+            <div class="resources-title">Free Learning Resources</div>
+            <div class="resources-grid">
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Professor Messer – CompTIA Security+</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Cybrary – Intro to IT & Cybersecurity</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>TryHackMe – Pre-Security Path</a>
+              <a class="resource-card" href="#"><span class="resource-type type-lab">LAB</span>Linux Journey (linuxjourney.com)</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Cisco NetAcad – Networking Essentials</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Khan Academy – Cryptography</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase-card p2" id="phase2">
+        <div class="phase-header" onclick="togglePhase('phase2')">
+          <div class="phase-num">02</div>
+          <div class="phase-meta">
+            <div class="phase-title">🔍 Security Operations & Blue Team</div>
+            <div class="phase-duration">Months 3–4 · Mar–Apr 2026</div>
+          </div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topics-grid">
+            <div class="topic-item"><span class="topic-icon">🚨</span><div class="topic-text">SOC roles: Tier 1/2/3 analyst workflows</div></div>
+            <div class="topic-item"><span class="topic-icon">📊</span><div class="topic-text">SIEM tools: Splunk, Microsoft Sentinel basics</div></div>
+            <div class="topic-item"><span class="topic-icon">🔎</span><div class="topic-text">Log analysis, event correlation, alert triage</div></div>
+            <div class="topic-item"><span class="topic-icon">🦠</span><div class="topic-text">Malware types: virus, trojan, ransomware, RAT</div></div>
+            <div class="topic-item"><span class="topic-icon">🔬</span><div class="topic-text">Threat Intelligence: IOCs, TTPs, MITRE ATT&CK</div></div>
+            <div class="topic-item"><span class="topic-icon">🚑</span><div class="topic-text">Incident Response: identification to recovery</div></div>
+          </div>
+          <div class="resources-section">
+            <div class="resources-title">Free Learning Resources</div>
+            <div class="resources-grid">
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>TryHackMe – SOC Level 1 Path</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Blue Team Labs Online (free tier)</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Splunk Free Training & Splunk BOSS</a>
+              <a class="resource-card" href="#"><span class="resource-type type-lab">LAB</span>MITRE ATT&CK Navigator (free)</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>LetsDefend.io – SOC Analyst Path</div></a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>ANY.RUN Free Malware Sandbox</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase-card p3" id="phase3">
+        <div class="phase-header" onclick="togglePhase('phase3')">
+          <div class="phase-num">03</div>
+          <div class="phase-meta">
+            <div class="phase-title">💀 Ethical Hacking & Penetration Testing</div>
+            <div class="phase-duration">Months 5–7 · May–Jul 2026</div>
+          </div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topics-grid">
+            <div class="topic-item"><span class="topic-icon">🗺️</span><div class="topic-text">Recon: OSINT, Shodan, Google Dorks, nmap</div></div>
+            <div class="topic-item"><span class="topic-icon">🔓</span><div class="topic-text">Vulnerability scanning: Nessus, OpenVAS</div></div>
+            <div class="topic-item"><span class="topic-icon">💥</span><div class="topic-text">Exploitation: Metasploit framework basics</div></div>
+            <div class="topic-item"><span class="topic-icon">🌍</span><div class="topic-text">Web app hacking: OWASP Top 10, Burp Suite</div></div>
+            <div class="topic-item"><span class="topic-icon">🪟</span><div class="topic-text">Windows privilege escalation techniques</div></div>
+            <div class="topic-item"><span class="topic-icon">📝</span><div class="topic-text">Pentest report writing & documentation</div></div>
+          </div>
+          <div class="resources-section">
+            <div class="resources-title">Free Learning Resources</div>
+            <div class="resources-grid">
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>TryHackMe – Jr Penetration Tester</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>HackTheBox – Starting Point (free)</a>
+              <a class="resource-card" href="#"><span class="resource-type type-lab">LAB</span>DVWA – Damn Vulnerable Web App</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>PortSwigger Web Security Academy</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>TCM Security – Practical Ethical Hacking (free preview)</a>
+              <a class="resource-card" href="#"><span class="resource-type type-lab">LAB</span>VulnHub – free vulnerable VMs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="phase-card p4" id="phase4">
+        <div class="phase-header" onclick="togglePhase('phase4')">
+          <div class="phase-num">04</div>
+          <div class="phase-meta">
+            <div class="phase-title">🧠 Specialization & Advanced Skills</div>
+            <div class="phase-duration">Months 8–10 · Aug–Oct 2026</div>
+          </div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topics-grid">
+            <div class="topic-item"><span class="topic-icon">☁️</span><div class="topic-text">Cloud security: AWS/Azure security fundamentals</div></div>
+            <div class="topic-item"><span class="topic-icon">🔍</span><div class="topic-text">Digital forensics: disk imaging, memory analysis</div></div>
+            <div class="topic-item"><span class="topic-icon">🐍</span><div class="topic-text">Python scripting for security automation</div></div>
+            <div class="topic-item"><span class="topic-icon">🏗️</span><div class="topic-text">Active Directory attacks & defences</div></div>
+            <div class="topic-item"><span class="topic-icon">📱</span><div class="topic-text">Mobile security basics (Android/iOS)</div></div>
+            <div class="topic-item"><span class="topic-icon">🔐</span><div class="topic-text">Zero Trust Architecture concepts</div></div>
+          </div>
+          <div class="resources-section">
+            <div class="resources-title">Free Learning Resources</div>
+            <div class="resources-grid">
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>AWS Security Learning Plan (free)</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>TCM Security – Active Directory (YouTube)</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Automate Cybersecurity with Python – Coursera audit</a>
+              <a class="resource-card" href="#"><span class="resource-type type-lab">LAB</span>DFIR.training – free forensic resources</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>CloudGoat by Rhino Security Labs</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Google Cybersecurity Certificate (Coursera audit)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 5 -->
+      <div class="phase-card p5" id="phase5">
+        <div class="phase-header" onclick="togglePhase('phase5')">
+          <div class="phase-num">05</div>
+          <div class="phase-meta">
+            <div class="phase-title">🚀 Job Ready & Career Launch</div>
+            <div class="phase-duration">Months 11–12 · Nov–Dec 2026</div>
+          </div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topics-grid">
+            <div class="topic-item"><span class="topic-icon">📁</span><div class="topic-text">Build a cybersecurity portfolio on GitHub</div></div>
+            <div class="topic-item"><span class="topic-icon">🔗</span><div class="topic-text">LinkedIn profile optimisation for cyber roles</div></div>
+            <div class="topic-item"><span class="topic-icon">🎯</span><div class="topic-text">Practice interview questions (technical + behavioural)</div></div>
+            <div class="topic-item"><span class="topic-icon">🏁</span><div class="topic-text">Participate in CTF competitions for recognition</div></div>
+            <div class="topic-item"><span class="topic-icon">🤝</span><div class="topic-text">Network: ISACA, (ISC)², local OWASP chapters</div></div>
+            <div class="topic-item"><span class="topic-icon">📄</span><div class="topic-text">Tailor CV/resume to target job descriptions</div></div>
+          </div>
+          <div class="resources-section">
+            <div class="resources-title">Job Platforms & Resources</div>
+            <div class="resources-grid">
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>CTFtime.org – CTF competitions</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>CyberSeek – Career Pathway Tool</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>Naukri / LinkedIn / Indeed – Indian cyber jobs</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>GitHub – portfolio hosting</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>OWASP Chennai Chapter – local networking</a>
+              <a class="resource-card" href="#"><span class="resource-type type-free">FREE</span>r/netsecstudents – community support</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =================== TIMELINE TAB =================== -->
+  <div class="tab-section" id="tab-timeline">
+    <div class="section-title">📅 Month-by-Month Blueprint</div>
+    <div class="section-sub">A precise 12-month schedule showing what to do each month, what to complete, and what milestones to hit.</div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-month">MONTHS 1–2 · Jan–Feb 2026</div>
+          <div class="timeline-title" style="color:var(--accent)">🔐 Foundation Building</div>
+          <ul class="timeline-tasks">
+            <li>Complete TryHackMe Pre-Security path (free)</li>
+            <li>Study OSI model, TCP/IP, DNS, firewalls daily</li>
+            <li>Set up a home lab: Kali Linux in VirtualBox</li>
+            <li>Begin CompTIA Security+ study (Professor Messer)</li>
+            <li>Learn Linux: navigation, permissions, processes, logs</li>
+            <li>Goal: Pass CompTIA Security+ by end of Month 2</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-month">MONTHS 3–4 · Mar–Apr 2026</div>
+          <div class="timeline-title" style="color:var(--accent2)">🔍 SOC & Blue Team Skills</div>
+          <ul class="timeline-tasks">
+            <li>TryHackMe – SOC Level 1 Learning Path</li>
+            <li>LetsDefend.io – daily log analysis challenges</li>
+            <li>Learn Splunk basics (free Splunk training)</li>
+            <li>Study MITRE ATT&CK framework (30 min/day)</li>
+            <li>Practice malware analysis with ANY.RUN sandbox</li>
+            <li>Mini-project: Build a home SIEM with Wazuh (free)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-month">MONTHS 5–7 · May–Jul 2026</div>
+          <div class="timeline-title" style="color:var(--accent4)">💀 Ethical Hacking Dive</div>
+          <ul class="timeline-tasks">
+            <li>PortSwigger Web Security Academy – all free labs</li>
+            <li>TryHackMe – Jr Penetration Tester path</li>
+            <li>HackTheBox – 5 beginner machines retired</li>
+            <li>Learn Burp Suite, nmap, Metasploit hands-on</li>
+            <li>Goal: eJPT (eLearnSecurity Junior Penetration Tester)</li>
+            <li>Document all practice in a write-up blog/GitHub</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-month">MONTHS 8–10 · Aug–Oct 2026</div>
+          <div class="timeline-title" style="color:var(--accent3)">🧠 Advanced Specialisation</div>
+          <ul class="timeline-tasks">
+            <li>Choose specialisation: Cloud Security OR Digital Forensics OR AppSec</li>
+            <li>Complete Google Cybersecurity Certificate (audit free)</li>
+            <li>Python scripting: build 3 security automation tools</li>
+            <li>Active Directory hacking lab (TCM Security YouTube)</li>
+            <li>Participate in 2 CTF competitions (CTFtime.org)</li>
+            <li>Begin CEH or CompTIA CySA+ preparation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-month">MONTHS 11–12 · Nov–Dec 2026</div>
+          <div class="timeline-title" style="color:#b464ff">🚀 Job Launch Mission</div>
+          <ul class="timeline-tasks">
+            <li>Polish GitHub portfolio – 5+ documented projects</li>
+            <li>Optimise LinkedIn: add certifications, projects, skills</li>
+            <li>Apply to 50+ cybersecurity roles (SOC Analyst, Jr Pentester)</li>
+            <li>Practice 100 interview Q&As (technical + behavioural)</li>
+            <li>Join ISACA Chennai / OWASP local chapter</li>
+            <li>Target: 3+ job offers by Jan–Feb 2027 ✅</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== CERTIFICATIONS TAB =================== -->
+  <div class="tab-section" id="tab-certs">
+    <div class="section-title">🏆 Certifications Roadmap</div>
+    <div class="section-sub">These 6 certifications will make your CV bulletproof. Start with CompTIA Security+ — it's the global industry standard for entry-level cybersecurity and recognised in India and globally.</div>
+
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-level lvl-entry">Entry Level · Month 2</div>
+        <div class="cert-name">CompTIA Security+</div>
+        <div class="cert-org">CompTIA (Global Industry Standard)</div>
+        <div class="cert-info">
+          <div class="cert-detail">~₹18,000<span>Exam Cost</span></div>
+          <div class="cert-detail">~60 hrs<span>Study Time</span></div>
+          <div class="cert-detail">★★★★★<span>Job Impact</span></div>
+        </div>
+        <div style="margin-top:12px;font-size:0.82rem;color:var(--text2)">Free prep: Professor Messer (professormesser.com) — full video course, practice exams, and notes. All completely free.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-level lvl-entry">Entry Level · Month 4</div>
+        <div class="cert-name">Google Cybersecurity Certificate</div>
+        <div class="cert-org">Google / Coursera</div>
+        <div class="cert-info">
+          <div class="cert-detail">FREE<span>Audit Mode</span></div>
+          <div class="cert-detail">~6 months<span>Study Time</span></div>
+          <div class="cert-detail">★★★★☆<span>Job Impact</span></div>
+        </div>
+        <div style="margin-top:12px;font-size:0.82rem;color:var(--text2)">Audit all 8 courses for free on Coursera. Covers SOC, Python, SIEM, and incident response — great for beginners.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-level lvl-mid">Intermediate · Month 7</div>
+        <div class="cert-name">eJPT – eLearnSecurity Junior Penetration Tester</div>
+        <div class="cert-org">INE / eLearnSecurity</div>
+        <div class="cert-info">
+          <div class="cert-detail">~$200<span>Exam Cost</span></div>
+          <div class="cert-detail">~80 hrs<span>Study Time</span></div>
+          <div class="cert-detail">★★★★☆<span>Job Impact</span></div>
+        </div>
+        <div style="margin-top:12px;font-size:0.82rem;color:var(--text2)">Practical hands-on exam. Free starter course on INE.com. Perfect first pentest certification — highly respected for freshers.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-level lvl-mid">Intermediate · Month 9</div>
+        <div class="cert-name">CompTIA CySA+ (CS0-003)</div>
+        <div class="cert-org">CompTIA</div>
+        <div class="cert-info">
+          <div class="cert-detail">~₹22,000<span>Exam Cost</span></div>
+          <div class="cert-detail">~80 hrs<span>Study Time</span></div>
+          <div class="cert-detail">★★★★★<span>Job Impact</span></div>
+        </div>
+        <div style="margin-top:12px;font-size:0.82rem;color:var(--text2)">Cybersecurity Analyst certification. Perfect for SOC roles. TryHackMe SOC path doubles as prep material.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-level lvl-mid">Intermediate · Month 10</div>
+        <div class="cert-name">CEH – Certified Ethical Hacker</div>
+        <div class="cert-org">EC-Council</div>
+        <div class="cert-info">
+          <div class="cert-detail">~₹35,000<span>Exam Cost</span></div>
+          <div class="cert-detail">~100 hrs<span>Study Time</span></div>
+          <div class="cert-detail">★★★★☆<span>India Demand</span></div>
+        </div>
+        <div style="margin-top:12px;font-size:0.82rem;color:var(--text2)">Extremely popular in Indian job market. Many Indian companies specifically ask for CEH. Optional if budget is tight.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-level lvl-adv">Advanced · Future Goal</div>
+        <div class="cert-name">OSCP – Offensive Security Certified Professional</div>
+        <div class="cert-org">Offensive Security</div>
+        <div class="cert-info">
+          <div class="cert-detail">$1,499<span>Course+Exam</span></div>
+          <div class="cert-detail">~6 months<span>Study Time</span></div>
+          <div class="cert-detail">★★★★★<span>Job Impact</span></div>
+        </div>
+        <div style="margin-top:12px;font-size:0.82rem;color:var(--text2)">The gold standard in penetration testing. Plan this for 2027 after getting your first job. Will multiply your salary 2–3x.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== PROJECTS TAB =================== -->
+  <div class="tab-section" id="tab-projects">
+    <div class="section-title">⚡ Real-World Projects</div>
+    <div class="section-sub">Build these 15 projects to create an impressive portfolio. Each mimics a real company scenario. Document everything on GitHub — this is your resume in action.</div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-difficulty diff-beginner">Beginner · Month 2</div>
+        <div class="project-title">🏠 Home Lab Setup</div>
+        <div class="project-desc">Build a virtual cyber lab with Kali Linux, Windows 10 VM, and Metasploitable. Set up pfSense firewall to segment the network.</div>
+        <div class="project-tags"><span class="project-tag">VirtualBox</span><span class="project-tag">Kali Linux</span><span class="project-tag">Networking</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-beginner">Beginner · Month 3</div>
+        <div class="project-title">📊 SIEM with Wazuh</div>
+        <div class="project-desc">Deploy Wazuh SIEM on a Linux VM. Connect 3 agents. Create custom alert rules. Write a real incident response report.</div>
+        <div class="project-tags"><span class="project-tag">Wazuh</span><span class="project-tag">SIEM</span><span class="project-tag">Log Analysis</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-beginner">Beginner · Month 4</div>
+        <div class="project-title">🦠 Malware Analysis Lab</div>
+        <div class="project-desc">Analyse 5 real malware samples safely in a sandboxed VM. Use ANY.RUN and VirusTotal. Write IOC reports like a real SOC analyst.</div>
+        <div class="project-tags"><span class="project-tag">ANY.RUN</span><span class="project-tag">VirusTotal</span><span class="project-tag">MITRE ATT&CK</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-inter">Intermediate · Month 5</div>
+        <div class="project-title">🌐 Web App Pentest</div>
+        <div class="project-desc">Perform full pentest on DVWA. Document SQL injection, XSS, CSRF findings. Write a professional pentest report with CVSS scores.</div>
+        <div class="project-tags"><span class="project-tag">Burp Suite</span><span class="project-tag">DVWA</span><span class="project-tag">OWASP Top 10</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-inter">Intermediate · Month 6</div>
+        <div class="project-title">🗺️ Network Vulnerability Assessment</div>
+        <div class="project-desc">Scan your home lab with Nessus Essentials (free). Identify CVEs, prioritise findings, and create a remediation report.</div>
+        <div class="project-tags"><span class="project-tag">Nessus</span><span class="project-tag">CVE</span><span class="project-tag">nmap</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-inter">Intermediate · Month 7</div>
+        <div class="project-title">🔑 Password Cracking Study</div>
+        <div class="project-desc">Use Hashcat and John the Ripper to crack hashed passwords in a legal lab environment. Study password policy weaknesses and defences.</div>
+        <div class="project-tags"><span class="project-tag">Hashcat</span><span class="project-tag">John</span><span class="project-tag">Cryptography</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-inter">Intermediate · Month 8</div>
+        <div class="project-title">🐍 Python Security Tool</div>
+        <div class="project-desc">Build a Python port scanner, log analyser, and phishing email detector. Push all code to GitHub with proper documentation.</div>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Socket</span><span class="project-tag">Automation</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-inter">Intermediate · Month 9</div>
+        <div class="project-title">🏗️ Active Directory Attack & Defend</div>
+        <div class="project-desc">Build an AD lab with Windows Server. Perform Pass-the-Hash, Kerberoasting, BloodHound enumeration. Then harden the AD configuration.</div>
+        <div class="project-tags"><span class="project-tag">Active Directory</span><span class="project-tag">BloodHound</span><span class="project-tag">Windows</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-inter">Intermediate · Month 9</div>
+        <div class="project-title">☁️ AWS Security Audit</div>
+        <div class="project-desc">Set up a deliberately misconfigured AWS lab (CloudGoat). Identify S3 misconfigs, IAM issues, exposed secrets. Document findings.</div>
+        <div class="project-tags"><span class="project-tag">AWS</span><span class="project-tag">CloudGoat</span><span class="project-tag">IAM</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-advanced">Advanced · Month 10</div>
+        <div class="project-title">🏴 CTF Competition Write-ups</div>
+        <div class="project-desc">Participate in 3 CTF competitions on CTFtime.org. Write detailed technical blog posts for every challenge you solve. Publish on Medium or a personal site.</div>
+        <div class="project-tags"><span class="project-tag">CTF</span><span class="project-tag">Write-ups</span><span class="project-tag">Blog</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-advanced">Advanced · Month 11</div>
+        <div class="project-title">🔬 Digital Forensics Investigation</div>
+        <div class="project-desc">Download forensic challenge disk images from DFIR.training. Analyse with Autopsy tool. Write a court-quality forensic investigation report.</div>
+        <div class="project-tags"><span class="project-tag">Autopsy</span><span class="project-tag">Forensics</span><span class="project-tag">Volatility</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-difficulty diff-advanced">Advanced · Month 12</div>
+        <div class="project-title">📁 Full Pentest Report (Capstone)</div>
+        <div class="project-desc">Conduct a complete end-to-end penetration test on a VulnHub machine. Produce a full professional report: executive summary, technical findings, remediation.</div>
+        <div class="project-tags"><span class="project-tag">Pentest</span><span class="project-tag">VulnHub</span><span class="project-tag">Reporting</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== STUDY PLAN TAB =================== -->
+  <div class="tab-section" id="tab-study">
+    <div class="section-title">📚 Weekly Study Schedule</div>
+    <div class="section-sub">A realistic study plan built around your IT job. Just 2–3 hours per day is enough to become job-ready in 12 months. Consistency beats intensity.</div>
+
+    <div class="info-box">
+      <div class="info-icon">⏱️</div>
+      <div class="info-content">
+        <strong>Daily Target: 2–3 hours</strong> — Split into 1.5 hrs theory + 1 hr hands-on practice. Weekends can be used for longer lab sessions (3–4 hours). Never skip your hands-on lab day — employers care about skills, not just knowledge.
+      </div>
+    </div>
+
+    <div class="weekly-grid">
+      <div class="day-card">
+        <div class="day-name">Monday</div>
+        <div class="day-task">📖 Theory & Concepts</div>
+        <div class="day-details">Read study material, watch video course (Professor Messer, Cybrary, or TryHackMe). Take notes.</div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">Tuesday</div>
+        <div class="day-task">🖥️ Hands-On Lab</div>
+        <div class="day-details">TryHackMe room or HackTheBox challenge. Document your steps and findings in a notebook.</div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">Wednesday</div>
+        <div class="day-task">📝 Practice Questions</div>
+        <div class="day-details">Take 30 certification practice questions. Review wrong answers. Revisit concepts you missed.</div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">Thursday</div>
+        <div class="day-task">🔬 Tool Practice</div>
+        <div class="day-details">Practice a specific tool: nmap, Wireshark, Burp Suite, or Splunk on your home lab.</div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">Friday</div>
+        <div class="day-task">✍️ Write & Document</div>
+        <div class="day-details">Write a blog post, GitHub README, or lab write-up. Building portfolio + improving writing skills.</div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">Saturday</div>
+        <div class="day-task">🏋️ Deep Lab Session</div>
+        <div class="day-details">3–4 hour project work: CTF challenge, machine from HackTheBox, or build a new tool/config in your home lab.</div>
+      </div>
+      <div class="day-card">
+        <div class="day-name">Sunday</div>
+        <div class="day-task">🔄 Review & Plan</div>
+        <div class="day-details">Review the week's learning. Watch cybersecurity news (Krebs on Security, Dark Reading). Plan next week.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:30px">
+      <div class="section-title" style="font-size:1.1rem;margin-bottom:15px">📺 Must-Follow Free Resources</div>
+      <div class="resources-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">
+        <a class="resource-card" href="#"><span class="resource-type type-free">YOUTUBE</span>NetworkChuck – Networking & Hacking</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">YOUTUBE</span>John Hammond – CTF & Malware</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">YOUTUBE</span>The Cyber Mentor (TCM Security)</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">YOUTUBE</span>David Bombal – Networking/Cyber</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">BLOG</span>Krebs on Security – Daily news</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">BLOG</span>Dark Reading – Threat intelligence</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">PLATFORM</span>TryHackMe.com (free tier)</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">PLATFORM</span>PortSwigger Web Security Academy</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">PLATFORM</span>LetsDefend.io (free tier)</a>
+        <a class="resource-card" href="#"><span class="resource-type type-free">PLATFORM</span>Cybrary.it (free courses)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== CHECKLIST/TRACKER TAB =================== -->
+  <div class="tab-section" id="tab-checklist">
+    <div class="section-title">✅ Progress Tracker</div>
+    <div class="section-sub">Click any item to mark it as completed. Track your journey from zero to cybersecurity professional.</div>
+
+    <ul class="checklist" id="checklist">
+      <!-- Phase 1 -->
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Set up home lab: VirtualBox + Kali Linux + Windows VM</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">LAB</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Complete TryHackMe Pre-Security Path</div><span class="check-cat type-free" style="background:rgba(0,245,196,0.1);color:var(--accent);font-size:0.68rem;padding:2px 8px;border-radius:4px">FREE</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Finish Professor Messer Security+ video course</div><span class="check-cat type-free" style="background:rgba(0,245,196,0.1);color:var(--accent);font-size:0.68rem;padding:2px 8px;border-radius:4px">FREE</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Pass CompTIA Security+ exam ✅</div><span class="check-cat" style="background:rgba(255,215,0,0.1);color:var(--accent4);font-size:0.68rem;padding:2px 8px;border-radius:4px">CERT</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Complete Linux Journey (linuxjourney.com)</div><span class="check-cat type-free" style="background:rgba(0,245,196,0.1);color:var(--accent);font-size:0.68rem;padding:2px 8px;border-radius:4px">FREE</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Complete TryHackMe SOC Level 1 path</div><span class="check-cat type-free" style="background:rgba(0,245,196,0.1);color:var(--accent);font-size:0.68rem;padding:2px 8px;border-radius:4px">FREE</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Deploy and configure Wazuh SIEM home lab</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">LAB</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Analyse 5 malware samples on ANY.RUN + write IOC report</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">PROJECT</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Complete Google Cybersecurity Certificate (audit)</div><span class="check-cat type-free" style="background:rgba(0,245,196,0.1);color:var(--accent);font-size:0.68rem;padding:2px 8px;border-radius:4px">FREE</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Finish all PortSwigger Web Security Academy labs</div><span class="check-cat type-free" style="background:rgba(0,245,196,0.1);color:var(--accent);font-size:0.68rem;padding:2px 8px;border-radius:4px">FREE</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Pentest DVWA – document all OWASP Top 10 findings</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">PROJECT</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Hack 5 retired HackTheBox machines</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">LAB</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Pass eJPT certification exam ✅</div><span class="check-cat" style="background:rgba(255,215,0,0.1);color:var(--accent4);font-size:0.68rem;padding:2px 8px;border-radius:4px">CERT</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Build Active Directory attack/defend home lab</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">PROJECT</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Write 3 Python security tools and push to GitHub</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">PROJECT</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Participate in 2 CTF competitions</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">CTF</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Pass CompTIA CySA+ exam ✅</div><span class="check-cat" style="background:rgba(255,215,0,0.1);color:var(--accent4);font-size:0.68rem;padding:2px 8px;border-radius:4px">CERT</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Publish 5 project write-ups on GitHub or blog</div><span class="check-cat type-lab" style="background:rgba(0,153,255,0.1);color:var(--accent2);font-size:0.68rem;padding:2px 8px;border-radius:4px">PORTFOLIO</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Optimise LinkedIn with all certifications and projects</div><span class="check-cat" style="background:rgba(180,100,255,0.1);color:#b464ff;font-size:0.68rem;padding:2px 8px;border-radius:4px">CAREER</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Apply to 50+ cybersecurity positions 🚀</div><span class="check-cat" style="background:rgba(180,100,255,0.1);color:#b464ff;font-size:0.68rem;padding:2px 8px;border-radius:4px">CAREER</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-text">Get your first cybersecurity job offer! 🎉</div><span class="check-cat" style="background:rgba(255,215,0,0.15);color:var(--accent4);font-size:0.68rem;padding:2px 8px;border-radius:4px">GOAL</span></li>
+    </ul>
+
+    <div id="progress-display" style="margin-top:20px;text-align:center;padding:20px;background:var(--panel);border-radius:12px;border:1px solid var(--border)">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.85rem;color:var(--text2);margin-bottom:8px">OVERALL PROGRESS</div>
+      <div style="font-size:2.5rem;font-weight:900;color:var(--accent)" id="progress-pct">0%</div>
+      <div style="background:rgba(255,255,255,0.05);border-radius:100px;height:8px;margin-top:12px;overflow:hidden">
+        <div id="progress-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:100px;width:0%;transition:width 0.5s ease"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<footer>
+  <div>🛡️ Your journey from IT Support → Cybersecurity Professional</div>
+  <div style="margin-top:6px">Built for you · 12-Month Roadmap · Target: 2027 Job Placement</div>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function togglePhase(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('expanded');
+  }
+
+  function toggleCheck(li) {
+    li.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('#checklist li');
+    const checked = document.querySelectorAll('#checklist li.checked');
+    const pct = Math.round((checked.length / items.length) * 100);
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-bar').style.width = pct + '%';
+  }
+
+  // Auto-expand phase 1 on load
+  document.getElementById('phase1').classList.add('expanded');
+</script>
+</body>
+</html>
